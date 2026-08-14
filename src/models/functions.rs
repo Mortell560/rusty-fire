@@ -65,7 +65,7 @@ impl Function {
 #[derive(Clone, Debug, Copy)]
 pub struct Point(pub f64, pub f64);
 
-pub trait Variation {
+pub trait Variation: Send + Sync {
     fn apply(&self, p: &Point) -> Point;
 }
 

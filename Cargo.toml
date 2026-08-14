@@ -8,6 +8,7 @@ license = "MIT"
 clap = { version = "4.6.6", features = ["derive"] }
 image = "0.25.10"
 rand = { version = "0.10.2", features = ["alloc"] }
+rayon = "1.12.0"
 
 [profile.release]
 opt-level = 3

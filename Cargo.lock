@@ -997,6 +997,7 @@ dependencies = [
  "clap",
  "image",
  "rand 0.10.2",
+ "rayon",
 ]
 
 [[package]]
