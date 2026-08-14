@@ -27,8 +27,10 @@ struct GenerateRequest {
 
 #[tokio::main]
 async fn main() {
+    let max_gen_str = env::var("MAX_GEN").unwrap_or(String::from("4"));
+    let max_gen: usize = max_gen_str.parse().unwrap();
     let state = AppState {
-        semaphore: Arc::new(Semaphore::new(4)),
+        semaphore: Arc::new(Semaphore::new(max_gen)),
     };
     let app = Router::new()
         .route("/generate", post(generate))
