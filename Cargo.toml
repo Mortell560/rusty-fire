@@ -1,5 +1,5 @@
 [workspace]
-members = ["rusty-fire-core"]
+members = ["rusty-fire-api","rusty-fire-core"]
 resolver = "3"
 
 [workspace.package]
