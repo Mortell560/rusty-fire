@@ -6,6 +6,18 @@ use crate::models::Function;
 use crate::models::Histogram;
 use crate::models::Point;
 
+///
+/// A simple function that follows Scott Draves algorithm: [wikipedia](https://en.wikipedia.org/wiki/Fractal_flame) & [paper](https://flam3.com/flame_draves.pdf)
+///
+/// **max_x**: width of the image
+///
+/// **max_y**: heigh of the image
+///
+/// **output_path**: String path where to output the PNG file
+///
+/// **max_iter**: Number of iteration for the algorithm
+///
+/// **num_functions**: Number of functions generated (not variations)
 pub fn generate_flame(
     max_x: u32,
     max_y: u32,
