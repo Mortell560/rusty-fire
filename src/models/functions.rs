@@ -58,12 +58,13 @@ impl Function {
         Point(
             self.a * p.0 + self.b * p.1 + self.c,
             self.d * p.0 + self.e * p.1 + self.f,
+            p.2,
         )
     }
 }
 
 #[derive(Clone, Debug, Copy)]
-pub struct Point(pub f64, pub f64);
+pub struct Point(pub f64, pub f64, pub image::Rgb<u8>);
 
 pub trait Variation {
     fn apply(&self, p: &Point) -> Point;
@@ -87,7 +88,7 @@ impl Variation for Linear {
 impl Variation for Sinusoidal {
     #[inline]
     fn apply(&self, p: &Point) -> Point {
-        Point(p.0.sin(), p.1.sin())
+        Point(p.0.sin(), p.1.sin(), p.2)
     }
 }
 
@@ -95,7 +96,7 @@ impl Variation for Spherical {
     #[inline]
     fn apply(&self, p: &Point) -> Point {
         let r = 1.0 / calc_r(p.0, p.1).powi(2);
-        Point(r * p.0, r * p.1)
+        Point(r * p.0, r * p.1, p.2)
     }
 }
 
@@ -103,7 +104,11 @@ impl Variation for Swirl {
     #[inline]
     fn apply(&self, p: &Point) -> Point {
         let r = calc_r(p.0, p.1).powi(2);
-        Point(p.0 * r.sin() - p.1 * r.cos(), p.0 * r.cos() + p.1 * r.sin())
+        Point(
+            p.0 * r.sin() - p.1 * r.cos(),
+            p.0 * r.cos() + p.1 * r.sin(),
+            p.2,
+        )
     }
 }
 
@@ -111,7 +116,7 @@ impl Variation for Horseshoe {
     #[inline]
     fn apply(&self, p: &Point) -> Point {
         let r = 1.0 / calc_r(p.0, p.1);
-        Point(r * (p.0 - p.1) * (p.0 + p.1), 2.0 * p.0 * p.1)
+        Point(r * (p.0 - p.1) * (p.0 + p.1), 2.0 * p.0 * p.1, p.2)
     }
 }
 

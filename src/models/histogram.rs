@@ -8,6 +8,9 @@ pub struct Histogram {
 
 impl Histogram {
     pub fn new() -> Self {
-        Self { freq: HashMap::new(), color: HashMap::new() }
+        Self {
+            freq: HashMap::new(),
+            color: HashMap::new(),
+        }
     }
 }

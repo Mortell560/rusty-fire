@@ -31,14 +31,27 @@ pub fn generate_flame(
 
     // Fill histograms
     println!("Filling histograms...");
-    for _ in 0..max_iter {
-        let rand_x = rand::random_range(0..max_x);
-        let rand_y = rand::random_range(0..max_y);
-        let p = Point(rand_x as f64, rand_y as f64);
 
+    let mut p = Point(
+        rand::random_range(-1.0..1.0) as f64,
+        rand::random_range(-1.0..1.0) as f64,
+        image::Rgb([0, 0, 0]),
+    );
+
+    for _ in 0..max_iter {
         let f = &functions[dist.sample(&mut rng)];
-        let temp_p = f.apply(&p);
-        let new_p = Point((temp_p.0 + 1.0) * 0.5 * max_x as f64, (1.0 - temp_p.1) * 0.5 * max_y as f64); // offset for the image later on
+
+        p = f.apply(&p);
+
+        for i in 0..3 {
+            p.2.0[i] = ((p.2.0[i] as u16 + f.color.0[i] as u16) / 2) as u8;
+        }
+
+        let new_p = Point(
+            (p.0 + 1.0) * 0.5 * max_x as f64,
+            (1.0 - p.1) * 0.5 * max_y as f64,
+            p.2,
+        ); // offset for the image later on
 
         hist.freq
             .entry((new_p.0 as u32, new_p.1 as u32))
@@ -53,8 +66,7 @@ pub fn generate_flame(
             .or_insert(image::Rgb([0, 0, 0]));
 
         for i in 0..3 {
-            color.0[i] += f.color.0[i] as u64;
-            color.0[i] /= 2;
+            color.0[i] += p.2.0[i] as u64;
         }
     }
 
@@ -74,7 +86,6 @@ pub fn generate_flame(
             let pixel = img.get_pixel_mut(key.0, key.1);
             *pixel = rgb;
         }
-        
     }
 
     println!("Saving...");
