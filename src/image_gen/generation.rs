@@ -1,5 +1,3 @@
-use image::ImageBuffer;
-use image::Pixel;
 use rand::RngExt;
 use rand::distr::Distribution;
 use rand::distr::weighted::WeightedIndex;
